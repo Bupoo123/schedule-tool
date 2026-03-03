@@ -1,0 +1,45 @@
+{
+  "name": "schedule-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Course schedule PWA with QA loop",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:all": "vite build",
+    "build:aliyun": "BASE_PATH=/schedule-tool/ vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "start": "node server/index.mjs",
+    "server:start": "node server/index.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "qa:test:android": "playwright test --project=android-chrome",
+    "qa:test:all": "playwright test",
+    "qa:bundle": "node scripts/build-qa-bundle.mjs",
+    "qa:lan-ip": "node scripts/get-lan-ip.mjs",
+    "cf:functions:build": "npx wrangler pages functions build functions --project-directory . --outdir dist",
+    "cf:deploy": "npm run build && npm run cf:functions:build && npx wrangler pages deploy dist --project-name schedule-tool-pwa-bupoo",
+    "cf:whoami": "npx wrangler whoami"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.4",
+    "@vitest/coverage-v8": "^3.2.4",
+    "jsdom": "^27.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-pwa": "^1.2.0",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.19",
+    "express": "^5.2.1",
+    "multer": "^2.1.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}
